@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPlan India — Daily Nutrition Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Nutri<span>Plan</span></h1>
+    <div class="tag">Indian Diet Edition</div>
+  </header>
+
+  <div class="layout">
+    <div class="form-card">
+      <h2>Your details</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" value="24" min="14" max="90">
+        </div>
+        <div class="field">
+          <label for="sex">Sex</label>
+          <select id="sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" value="170" min="120" max="230">
+        </div>
+        <div class="field">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" value="65" min="30" max="200">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Activity level</label>
+        <select id="activity">
+          <option value="1.2">Sedentary (little/no exercise)</option>
+          <option value="1.375" selected>Light (1–3 days/week)</option>
+          <option value="1.55">Moderate (3–5 days/week)</option>
+          <option value="1.725">Active (6–7 days/week)</option>
+          <option value="1.9">Very active (physical job/2x/day)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Goal</label>
+        <div class="chip-group" id="goalChips">
+          <div class="chip active" data-val="lose">Lose weight</div>
+          <div class="chip" data-val="maintain">Maintain</div>
+          <div class="chip" data-val="gain">Gain muscle</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Dietary preference</label>
+        <div class="chip-group" id="dietChips">
+          <div class="chip active" data-val="veg">Vegetarian</div>
+          <div class="chip" data-val="vegan">Vegan</div>
+          <div class="chip" data-val="jain">Jain</div>
+          <div class="chip" data-val="nonveg">Non-veg</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Meals per day</label>
+        <div class="chip-group" id="mealChips">
+          <div class="chip" data-val="3">3</div>
+          <div class="chip active" data-val="4">4</div>
+          <div class="chip" data-val="5">5</div>
+        </div>
+      </div>
+
+      <button class="generate" onclick="generatePlan()">Generate plan</button>
+      <div class="note">Estimates use the Mifflin–St Jeor formula. This is a general-wellness planning tool, not medical advice — check with a doctor or dietitian for individual needs.</div>
+    </div>
+
+    <div class="results" id="results">
+      <div class="empty-state">Fill in your details and hit <b>Generate plan</b> — your daily nutrition facts will appear here.</div>
+    </div>
+  </div>
+
+  <div class="saved-section">
+    <h2>Saved plans</h2>
+    <div id="savedPlans" class="saved-list">
+      <div class="empty-state small">No saved plans yet — generate a plan above and hit "Save this plan".</div>
+    </div>
+  </div>
+
+  <footer class="disclaimer">
+    <b>About this build:</b> This demo (vanilla HTML/CSS/JS frontend + a small Node/Express + MongoDB backend) saves generated plans to a local MongoDB database so they can be revisited later. The food dataset covers Indian dishes across regions (North, South, and pan-Indian staples), Indian serving units (roti, katori, bowl), and a Jain-friendly (no onion/garlic/root vegetable) filter alongside vegetarian, vegan, and non-vegetarian. For an IBM SkillsBuild capstone, the food-selection logic here (a small local rules-based dataset) is the piece you'd swap out for a real AI call — e.g. sending the user's profile to <b>watsonx.ai</b> (a Granite model) via IBM Cloud. That's a natural "next step" to mention in your write-up.
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
